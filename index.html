@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frydey | Fast Food Restaurant</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .hero-gradient{
+      background:
+      radial-gradient(circle at top left, rgba(255,183,0,0.18), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(255,98,0,0.15), transparent 35%);
+    }
+
+    .glass{
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.65);
+    }
+
+    .menu-card:hover img{
+      transform: scale(1.08) rotate(-2deg);
+    }
+
+    .menu-card img{
+      transition: 0.4s ease;
+    }
+
+    .floating{
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform: translateY(0px);
+      }
+      50%{
+        transform: translateY(-12px);
+      }
+    }
+
+    .bg-grid{
+      background-image:
+      linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .hero-bg-custom {
+      background-image: url('assets/bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #fffdf7;
+    }
+
+    /* Inspo Redesign Styles */
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(6deg); }
+    }
+    @keyframes float-medium {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-8deg); }
+    }
+    @keyframes float-fast {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(12deg); }
+    }
+    .float-doodle-1 { animation: float-slow 8s ease-in-out infinite; }
+    .float-doodle-2 { animation: float-medium 7s ease-in-out infinite; }
+    .float-doodle-3 { animation: float-fast 9s ease-in-out infinite; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-[#fffdf7] text-[#111111] overflow-x-hidden relative">
+
+  <!-- NAVBAR -->
+  <header class="w-full fixed top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+
+      <div class="flex items-center gap-2">
+        <img src="assets/photo_2026-05-28_09-04-12.jpg" alt="Frydey Logo" class="w-10 h-10 rounded-xl object-cover border border-yellow-100 shadow-sm">
+
+        <div>
+          <h1 class="font-extrabold text-2xl">Frydey</h1>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+        <a href="#home" class="hover:text-yellow-500 transition">Home</a>
+        <a href="#menu" class="hover:text-yellow-500 transition">Menu</a>
+        <a href="#specials" class="hover:text-yellow-500 transition">Specials</a>
+        <a href="#about" class="hover:text-yellow-500 transition">About</a>
+        <a href="#contact" class="hover:text-yellow-500 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <!-- Cart Action Button -->
+        <button onclick="toggleCart()" class="relative p-2.5 hover:bg-yellow-50 transition rounded-full text-gray-800" aria-label="Open Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-yellow-500 text-black font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center border border-white scale-0 transition-transform duration-200">0</span>
+        </button>
+
+        <!-- Order Now Action Button -->
+        <button onclick="scrollToMenu()" class="hidden md:block bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold px-6 py-3 rounded-full shadow-md">
+          Order Now
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 hover:bg-gray-100 transition rounded-full text-gray-800" aria-label="Toggle Navigation Menu">
+          <svg id="hamburger-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Menu -->
+  <div id="mobile-menu" class="fixed inset-y-0 left-0 w-64 bg-[#fffdf7] border-r border-gray-100 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 flex items-center justify-between border-b border-gray-100">
+      <div class="flex items-center gap-2">
+        <img src="assets/photo_2026-05-28_09-04-12.jpg" alt="Frydey Logo" class="w-8 h-8 rounded-lg object-cover border border-yellow-100 shadow-sm">
+        <span class="font-extrabold text-xl">Frydey</span>
+      </div>
+      <button onclick="toggleMobileMenu()" class="p-1 hover:bg-gray-100 rounded-full text-gray-500">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav class="flex flex-col p-6 space-y-4 font-medium text-lg">
+      <a href="#home" onclick="toggleMobileMenu()" class="hover:text-yellow-500 transition py-2">Home</a>
+      <a href="#menu" onclick="toggleMobileMenu()" class="hover:text-yellow-500 transition py-2">Menu</a>
+      <a href="#specials" onclick="toggleMobileMenu()" class="hover:text-yellow-500 transition py-2">Specials</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="hover:text-yellow-500 transition py-2">About</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-yellow-500 transition py-2">Contact</a>
+    </nav>
+  </div>
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 z-40 hidden transition-opacity duration-300 opacity-0" onclick="toggleMobileMenu()"></div>
+
+  <!-- HERO -->
+  <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 hero-bg-custom relative overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-6 lg:gap-16 items-center">
+
+      <!-- LEFT -->
+      <div class="order-2 lg:order-1 -mt-8 sm:-mt-12 lg:mt-0">
+
+        <h1 class="font-display text-5xl sm:text-6xl md:text-8xl lg:text-[100px] leading-[0.9] text-[#111111] tracking-[0.02em] uppercase">
+          Crunch Loud.<br>
+          <span class="text-yellow-500">Eat Proud.</span>
+        </h1>
+
+        <p class="mt-4 md:mt-6 text-gray-600 text-sm md:text-base lg:text-lg leading-relaxed max-w-xl">
+          Bold flavors. Real portions. No excuses. FryDey is Accra's go-to spot on  for crispy fries, spicy wings, and rice that actually hits. Every meal is built to satisfy, starting from just GH₵55 
+        </p>
+
+        <div class="mt-6 md:mt-8 flex flex-row gap-3 md:gap-4 max-w-md sm:max-w-none">
+          <button onclick="scrollToMenu()" class="flex-1 sm:flex-none bg-yellow-400 hover:bg-yellow-300 transition text-black sm:px-8 py-3.5 md:py-4 rounded-full font-bold text-sm md:text-base shadow-md text-center">
+            Explore Menu
+          </button>
+
+          <a href="#about" class="flex-1 sm:flex-none border-2 border-gray-900 hover:bg-gray-900 hover:text-white transition sm:px-8 py-3.5 md:py-4 rounded-full font-semibold text-center text-sm md:text-base block">
+            Visit Frydey
+          </a>
+        </div>
+
+        <!-- STATS -->
+        <div class="mt-8 md:mt-12 grid grid-cols-3 gap-2 py-4 md:py-6 border-t border-b border-gray-200/40 max-w-xl">
+          
+          <div class="pr-1.5">
+            <h2 class="font-display text-3xl md:text-4xl text-gray-900 leading-none">20+</h2>
+            <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-wider mt-1.5 md:mt-2">Hot Menu Items</p>
+          </div>
+
+          <div class="px-1.5 border-l border-gray-200/60">
+            <h2 class="font-display text-3xl md:text-4xl text-gray-900 leading-none">GH₵55+</h2>
+            <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-wider mt-1.5 md:mt-2">Affordable Meals</p>
+          </div>
+
+          <div class="pl-1.5 border-l border-gray-200/60">
+            <h2 class="font-display text-3xl md:text-4xl text-gray-900 leading-none flex items-center gap-0.5">
+              4.8 <span class="text-yellow-500 text-xl md:text-2xl -mt-1">★</span>
+            </h2>
+            <p class="text-[10px] md:text-xs text-gray-500 uppercase tracking-wider mt-1.5 md:mt-2">Happy Reviews</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT - Overhauled with Cutout and Blob elements -->
+      <div class="order-1 lg:order-2 relative flex justify-center items-center w-full min-h-[380px] sm:min-h-[440px] md:min-h-[500px] lg:h-[760px] -mt-8 sm:-mt-12 md:-mt-16 lg:-mt-28">
+
+        <!-- Organic Fluid Background Blob (Inspo component) -->
+        <div class="absolute w-[95%] max-w-[340px] sm:max-w-[420px] md:max-w-[640px] aspect-square opacity-20 fill-yellow-400 flex items-center justify-center pointer-events-none">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <path d="M42.7,-64.8C54.7,-59,63.4,-46.7,69.5,-32.8C75.6,-18.8,79.1,-3.2,76.5,11.2C73.8,25.6,65,38.9,54.1,49.2C43.2,59.5,30.2,66.8,15.6,71.2C1,75.6,-15.1,77.1,-30,73.1C-44.8,69.1,-58.3,59.6,-67.8,47.1C-77.3,34.6,-82.7,19.1,-82.9,3.8C-83.1,-11.5,-78,-26.7,-69.5,-39.1C-61.1,-51.5,-49.2,-61.2,-36.1,-66.4C-23,-71.5,-8.7,-72.1,3.4,-77.3C15.6,-82.5,30.8,-70.7,42.7,-64.8Z" transform="translate(100 100)" />
+          </svg>
+        </div>
+
+        <!-- Main Cutout Rendering (Carousel) -->
+        <div class="relative z-10 floating flex justify-center w-full max-w-[340px] sm:max-w-[420px] md:max-w-[760px]">
+
+          <!-- Carousel Container -->
+          <div class="w-full overflow-hidden relative z-10">
+            <div id="hero-carousel-track" class="flex transition-transform duration-500 ease-in-out" style="transform: translateX(0%);">
+              <!-- Slide 1: Fri Dey (Crispy Yam Fries) -->
+              <div class="w-full flex-shrink-0 flex justify-center items-center">
+                <img
+                  src="assets/fri dey.png"
+                  alt="Crispy Yam Fries"
+                  class="w-full h-[340px] sm:h-[380px] md:h-[680px] lg:h-[740px] object-contain mix-blend-multiply filter drop-shadow-2xl"
+                />
+              </div>
+              <!-- Slide 2: Fried Rice (Assorted Fried Rice) -->
+              <div class="w-full flex-shrink-0 flex justify-center items-center">
+                <img
+                  src="assets/fried rice.png"
+                  alt="Assorted Fried Rice"
+                  class="w-full h-[340px] sm:h-[380px] md:h-[680px] lg:h-[740px] object-contain mix-blend-multiply filter drop-shadow-2xl"
+                />
+              </div>
+              <!-- Slide 3: Jollof (Assorted Jollof Rice) -->
+              <div class="w-full flex-shrink-0 flex justify-center items-center">
+                <img
+                  src="assets/jollof bg remved.png"
+                  alt="Assorted Jollof Rice"
+                  class="w-full h-[340px] sm:h-[380px] md:h-[680px] lg:h-[740px] object-contain mix-blend-multiply filter drop-shadow-2xl"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating card label -->
+          <div class="absolute left-[10%] top-[20%] sm:left-[15%] md:left-[18%] md:top-[18%] lg:left-[12%] lg:top-[22%] bg-white p-2 sm:p-4 rounded-[14px] sm:rounded-2xl shadow-xl border border-gray-100 z-20 pointer-events-none select-none">
+            <p class="text-[10px] sm:text-xs text-gray-500">Best Seller</p>
+            <h3 id="hero-carousel-title" class="font-bold text-xs sm:text-sm transition-all duration-300">Crispy Yam Fries</h3>
+          </div>
+
+          <div class="absolute right-[10%] bottom-[20%] sm:right-[15%] md:right-[18%] md:bottom-[18%] lg:right-[12%] lg:bottom-[22%] bg-[#111111] text-white p-2 sm:p-4 rounded-[14px] sm:rounded-2xl shadow-xl z-20 pointer-events-none select-none">
+            <p class="text-[10px] sm:text-xs opacity-70">Starting From</p>
+            <h3 class="font-extrabold text-base sm:text-xl text-yellow-400">
+              GH₵55
+            </h3>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-yellow-500 font-semibold uppercase tracking-widest">
+          Popular Menu
+        </p>
+
+        <h2 class="mt-4 text-3xl md:text-5xl font-extrabold">
+          Food That Hits Different
+        </h2>
+
+        <p class="mt-5 text-gray-600">
+          Rice bowls. Crispy wings. Loaded fries drowning in flavor.
+          Frydey doesn’t do boring food.
+        </p>
+      </div>
+
+      <!-- FILTER TABS -->
+      <div class="mt-6 md:mt-10 flex flex-wrap justify-center gap-2 md:gap-3">
+        <button onclick="filterMenu('all')" id="tab-all" class="menu-tab px-3.5 py-1.5 md:px-5 md:py-2 rounded-full font-semibold text-[11px] md:text-xs bg-yellow-400 text-black border-2 border-yellow-400 transition-all shadow-md">
+          All Menu
+        </button>
+        <button onclick="filterMenu('rice')" id="tab-rice" class="menu-tab px-3.5 py-1.5 md:px-5 md:py-2 rounded-full font-semibold text-[11px] md:text-xs bg-white text-gray-700 border-2 border-gray-200 hover:border-yellow-400 hover:text-black transition-all">
+          Jollof & Rice Bowls
+        </button>
+        <button onclick="filterMenu('sides')" id="tab-sides" class="menu-tab px-3.5 py-1.5 md:px-5 md:py-2 rounded-full font-semibold text-[11px] md:text-xs bg-white text-gray-700 border-2 border-gray-200 hover:border-yellow-400 hover:text-black transition-all">
+          Wings & Sides
+        </button>
+        <button onclick="filterMenu('specials')" id="tab-specials" class="menu-tab px-3.5 py-1.5 md:px-5 md:py-2 rounded-full font-semibold text-[11px] md:text-xs bg-white text-gray-700 border-2 border-gray-200 hover:border-yellow-400 hover:text-black transition-all">
+          Loaded Specials
+        </button>
+      </div>
+
+      <!-- MENU GRID -->
+      <div class="mt-10 md:mt-16 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+
+        <!-- CARD: Fried Rice -->
+        <div data-category="rice" class="menu-card bg-[#fffdf7] border border-yellow-100 rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=1200&auto=format&fit=crop"
+                class="w-full aspect-square object-cover"
+                alt="Assorted Fried Rice"
+              />
+            </div>
+            <div class="p-3 sm:p-7 pb-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm sm:text-2xl text-gray-900 leading-tight">
+                  Assorted Fried Rice
+                </h3>
+                <span class="bg-yellow-400 text-black text-[10px] sm:text-sm font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  GH₵65
+                </span>
+              </div>
+              <p class="mt-2 sm:mt-4 text-gray-600 text-xs sm:text-sm hidden sm:block">
+                Loaded with flavor-packed proteins and wok-fried goodness.
+              </p>
+            </div>
+          </div>
+          <div class="p-3 sm:p-7 pt-3 sm:pt-5">
+            <button onclick="addItemToCart('assorted-fried-rice')" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transform duration-150 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD: Jollof Rice -->
+        <div data-category="rice" class="menu-card bg-[#fffdf7] border border-yellow-100 rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=1200&auto=format&fit=crop"
+                class="w-full aspect-square object-cover"
+                alt="Assorted Jollof Rice"
+              />
+            </div>
+            <div class="p-3 sm:p-7 pb-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm sm:text-2xl text-gray-900 leading-tight">
+                  Assorted Jollof Rice
+                </h3>
+                <span class="bg-yellow-400 text-black text-[10px] sm:text-sm font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  GH₵70
+                </span>
+              </div>
+              <p class="mt-2 sm:mt-4 text-gray-600 text-xs sm:text-sm hidden sm:block">
+                Smoky Ghana-style jollof with rich pepper flavor and juicy meat.
+              </p>
+            </div>
+          </div>
+          <div class="p-3 sm:p-7 pt-3 sm:pt-5">
+            <button onclick="addItemToCart('assorted-jollof-rice')" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transform duration-150 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD: Wings & Rice -->
+        <div data-category="rice" class="menu-card bg-[#fffdf7] border border-yellow-100 rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?q=80&w=1200&auto=format&fit=crop"
+                class="w-full aspect-square object-cover"
+                alt="Spicy Wings & Rice"
+              />
+            </div>
+            <div class="p-3 sm:p-7 pb-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm sm:text-2xl text-gray-900 leading-tight">
+                  Spicy Wings & Rice
+                </h3>
+                <span class="bg-yellow-400 text-black text-[10px] sm:text-sm font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  GH₵60
+                </span>
+              </div>
+              <p class="mt-2 sm:mt-4 text-gray-600 text-xs sm:text-sm hidden sm:block">
+                Crispy wings glazed in spicy sauce served with savory rice.
+              </p>
+            </div>
+          </div>
+          <div class="p-3 sm:p-7 pt-3 sm:pt-5">
+            <button onclick="addItemToCart('spicy-wings-rice')" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transform duration-150 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD: Yam Fries -->
+        <div data-category="sides" class="menu-card bg-[#fffdf7] border border-yellow-100 rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1576107232684-1279f390859f?q=80&w=1200&auto=format&fit=crop"
+                class="w-full aspect-square object-cover"
+                alt="Crispy Yam Fries"
+              />
+            </div>
+            <div class="p-3 sm:p-7 pb-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm sm:text-2xl text-gray-900 leading-tight">
+                  Crispy Yam Fries
+                </h3>
+                <span class="bg-yellow-400 text-black text-[10px] sm:text-sm font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  GH₵55
+                </span>
+              </div>
+              <p class="mt-2 sm:mt-4 text-gray-600 text-xs sm:text-sm hidden sm:block">
+                Crunchy outside. Soft inside. Pepper sauce on standby.
+              </p>
+            </div>
+          </div>
+          <div class="p-3 sm:p-7 pt-3 sm:pt-5">
+            <button onclick="addItemToCart('crispy-yam-fries')" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transform duration-150 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD: Peppered Gizzard -->
+        <div data-category="sides" class="menu-card bg-[#111111] text-white rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1512152272829-e3139592d56f?q=80&w=1200&auto=format&fit=crop"
+                class="w-full aspect-square object-cover"
+                alt="Peppered Gizzard"
+              />
+            </div>
+            <div class="p-3 sm:p-7 pb-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm sm:text-2xl">
+                  Peppered Gizzard
+                </h3>
+                <span class="bg-yellow-400 text-black text-[10px] sm:text-sm font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  GH₵55
+                </span>
+              </div>
+              <p class="mt-2 sm:mt-4 text-gray-300 text-xs sm:text-sm hidden sm:block">
+                Sweet heat. Bold spice. Tiny bites with dangerous addiction energy.
+              </p>
+            </div>
+          </div>
+          <div class="p-3 sm:p-7 pt-3 sm:pt-5">
+            <button onclick="addItemToCart('peppered-gizzard')" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transform duration-150 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD: Loaded Yam Fries -->
+        <div data-category="specials" class="menu-card bg-[#fffdf7] border border-yellow-100 rounded-[20px] sm:rounded-[32px] overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=1200&auto=format&fit=crop"
+                class="w-full aspect-square object-cover"
+                alt="Loaded Yam Fries"
+              />
+            </div>
+            <div class="p-3 sm:p-7 pb-0">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 class="font-semibold text-sm sm:text-2xl text-gray-900 leading-tight">
+                  Loaded Yam Fries
+                </h3>
+                <span class="bg-yellow-400 text-black text-[10px] sm:text-sm font-semibold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full whitespace-nowrap self-start sm:self-auto">
+                  GH₵70
+                </span>
+              </div>
+              <p class="mt-2 sm:mt-4 text-gray-600 text-xs sm:text-sm hidden sm:block">
+                Chicken. Sausages. Spicy sauce. Cheese. Chaos. Pure happiness.
+              </p>
+            </div>
+          </div>
+          <div class="p-3 sm:p-7 pt-3 sm:pt-5">
+            <button onclick="addItemToCart('loaded-yam-fries')" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold py-2 sm:py-3 rounded-xl sm:rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transform duration-150 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Add To Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SPECIAL SECTION -->
+  <section id="specials" class="py-16 md:py-24 bg-[#111111] text-white relative overflow-hidden">
+
+    <div class="absolute top-0 left-0 w-full h-full opacity-10">
+      <div class="w-[500px] h-[500px] bg-yellow-400 rounded-full blur-3xl absolute -top-20 -left-20"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_auto] gap-6 lg:gap-14 items-center">
+
+        <!-- 1. Text Wrapper (Col 1, Row 1 on desktop; 1st on mobile) -->
+        <div class="w-full lg:row-start-1 lg:col-start-1 lg:self-end">
+          <p class="text-yellow-400 font-semibold uppercase tracking-widest text-xs md:text-sm">
+            Signature Special
+          </p>
+          <h2 class="mt-3 md:mt-4 text-2xl md:text-5xl font-semibold leading-tight">
+            Cheesy Loaded<br class="hidden md:block">
+            Yam Fries
+          </h2>
+          <p class="mt-4 md:mt-6 text-gray-300 leading-relaxed text-sm md:text-lg">
+            This one right here?
+            Certified madness.
+            Crispy yam fries stacked with grilled chicken,
+            sausages, melted cheese, and spicy pepper sauce.
+            Street-food energy with premium flavor chemistry.
+          </p>
+        </div>
+
+        <!-- 2. Image Wrapper (Col 2, Row 1-2 on desktop; 2nd on mobile) -->
+        <div class="relative flex justify-center mt-6 lg:mt-0 lg:row-start-1 lg:col-start-2 lg:row-span-2">
+          <div class="absolute w-[280px] h-[280px] sm:w-[450px] sm:h-[450px] bg-yellow-400 rounded-full blur-3xl opacity-20"></div>
+          <picture class="relative w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[520px] block">
+            <source srcset="assets/loaded_yam_fries.png" media="(min-width: 1024px)">
+            <img
+              src="assets/loaded_yam_fries_horizontal.png"
+              class="relative w-full aspect-[16/9] lg:aspect-auto object-cover rounded-[20px] sm:rounded-[40px] shadow-2xl border-4 sm:border-8 border-[#1f1f1f]"
+              alt="Cheesy Loaded Yam Fries Special"
+            />
+          </picture>
+        </div>
+
+        <!-- 3. Price & CTA Wrapper (Col 1, Row 2 on desktop; 3rd on mobile) -->
+        <div class="mt-6 md:mt-8 flex items-center gap-4 md:gap-6 w-full lg:row-start-2 lg:col-start-1 lg:self-start lg:mt-0">
+          <div>
+            <p class="text-gray-400 text-xs md:text-sm">Price</p>
+            <h3 class="text-2xl md:text-4xl font-semibold text-yellow-400 leading-tight">
+              GH₵70
+            </h3>
+          </div>
+          <button onclick="addItemToCart('loaded-yam-fries')" class="bg-yellow-400 hover:bg-yellow-300 transition text-black px-6 py-3 md:px-8 md:py-4 rounded-full font-semibold text-sm md:text-base active:scale-95 transform duration-150 shadow-md">
+            Add To Cart
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-24 bg-[#fffdf7]">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop"
+          class="rounded-[40px] shadow-2xl"
+          alt="About Frydey kitchen staff"
+        />
+      </div>
+
+      <div>
+
+        <p class="text-yellow-500 font-medium uppercase tracking-widest text-xs md:text-sm">
+          About Frydey
+        </p>
+
+        <h2 class="mt-4 text-2xl md:text-4xl font-bold leading-tight">
+          Comfort Food<br class="hidden md:block">
+          With Ghanaian Soul
+        </h2>
+
+        <p class="mt-6 text-gray-600 leading-relaxed text-sm md:text-base">
+          Along the buzzing Haatso-Atomic Road,
+          Frydey became that spot people whisper about before lunch.
+
+          The “yo, let’s pass there quick” kind of place.
+
+          Fast service.
+          Loud flavor.
+          Affordable meals.
+          And food portions that understand the assignment.
+        </p>
+
+        <div class="mt-10 grid sm:grid-cols-2 gap-6">
+
+          <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+            <h3 class="font-semibold text-lg sm:text-xl">Fresh Daily</h3>
+            <p class="mt-2 text-gray-600 text-xs sm:text-sm">
+              Every dish cooked fresh with bold seasoning and premium ingredients.
+            </p>
+          </div>
+
+          <div class="bg-white border border-gray-100 rounded-3xl p-6 shadow-sm">
+            <h3 class="font-semibold text-lg sm:text-xl">Fast Delivery</h3>
+            <p class="mt-2 text-gray-600 text-xs sm:text-sm">
+              Hot meals delivered quickly around Accra with zero stress.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="py-24 px-6 bg-[#fffdf7]">
+
+    <div class="max-w-6xl mx-auto bg-yellow-400 rounded-[50px] overflow-hidden relative">
+
+      <div class="absolute right-0 top-0 w-[400px] h-[400px] bg-white opacity-10 rounded-full blur-3xl"></div>
+
+      <div class="relative px-8 md:px-16 py-20 text-center">
+
+        <h2 class="text-2xl md:text-4xl font-bold text-black leading-tight">
+          Hungry Yet?
+        </h2>
+
+        <p class="mt-4 md:mt-6 text-black/70 text-xs sm:text-sm max-w-2xl mx-auto">
+          Pull up at Frydey and let the flavors do backflips on your taste buds.
+        </p>
+
+        <button onclick="scrollToMenu()" class="mt-6 md:mt-10 bg-black hover:bg-[#222] transition text-white px-6 py-3.5 md:px-10 md:py-5 rounded-full font-bold text-sm md:text-lg shadow-2xl">
+          Order Your Meal
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-[#111111] text-white py-14">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid md:grid-cols-4 gap-10">
+
+      <div>
+        <h2 class="text-2xl font-bold">
+          Frydey
+        </h2>
+
+        <p class="mt-4 text-gray-400 leading-relaxed text-xs sm:text-sm">
+          Fast food with flavor fireworks.
+          Haatso-Atomic Road, Accra.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg mb-4">
+          Navigation
+        </h3>
+
+        <ul class="space-y-3 text-gray-400 text-xs sm:text-sm">
+          <li><a href="#home" class="hover:text-yellow-400 transition">Home</a></li>
+          <li><a href="#menu" class="hover:text-yellow-400 transition">Menu</a></li>
+          <li><a href="#specials" class="hover:text-yellow-400 transition">Specials</a></li>
+          <li><a href="#about" class="hover:text-yellow-400 transition">About</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg mb-4">
+          Opening Hours
+        </h3>
+
+        <ul class="space-y-3 text-gray-400 text-xs sm:text-sm">
+          <li>Mon - Fri : 9AM - 10PM</li>
+          <li>Saturday : 10AM - 11PM</li>
+          <li>Sunday : 12PM - 9PM</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-lg mb-4">
+          Contact
+        </h3>
+
+        <ul class="space-y-3 text-gray-400 text-xs sm:text-sm">
+          <li>📍 Haatso-Atomic Road, Accra</li>
+          <li>📞 +233 XX XXX XXXX</li>
+          <li>📧 hello@frydey.com</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mt-12 border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+      © 2026 Frydey. Built for flavor addicts.
+    </div>
+
+  </footer>
+
+  <!-- FLOATING ACTION & DRAWER UI COMPONENT OUTLAYS -->
+
+  <!-- Floating Cart Access Tab -->
+  <button onclick="toggleCart()" class="fixed bottom-6 right-6 z-40 bg-yellow-400 hover:bg-yellow-300 transition text-black p-4 rounded-full shadow-2xl flex items-center justify-center gap-2 hover:scale-105 transform active:scale-95 duration-200">
+    <div class="relative">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+      </svg>
+      <span id="floating-cart-badge" class="absolute -top-3 -right-3 bg-black text-white font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center scale-0 transition-transform duration-200 border border-yellow-400">0</span>
+    </div>
+    <span class="font-bold text-sm hidden sm:inline pr-1">View Cart</span>
+  </button>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Header -->
+    <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-yellow-500">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+        </svg>
+        <h2 class="font-extrabold text-xl">Your Cart</h2>
+      </div>
+      <button onclick="toggleCart()" class="p-2 hover:bg-gray-100 transition rounded-full text-gray-500">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Body (Items List) -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Empty state placeholder -->
+      <div id="cart-empty" class="h-full flex flex-col items-center justify-center text-center text-gray-400 py-12">
+        <p class="text-4xl mb-4">🛒</p>
+        <p class="font-medium text-lg text-gray-500">Your cart is empty</p>
+        <p class="text-sm mt-1">Add some delicious meals to get started!</p>
+        <button onclick="toggleCart(); scrollToMenu();" class="mt-6 bg-yellow-400 hover:bg-yellow-300 transition text-black font-semibold px-6 py-2.5 rounded-full text-sm">
+          Browse Menu
+        </button>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div id="cart-footer" class="p-6 border-t border-gray-100 space-y-4 bg-gray-50/50 hidden">
+      <div class="flex items-center justify-between text-lg font-bold">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">GH₵0.00</span>
+      </div>
+      <p class="text-xs text-gray-500">Delivery fees calculated at checkout based on location.</p>
+      <button onclick="openCheckout()" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-bold py-4 rounded-2xl shadow-xl shadow-yellow-100 text-center block">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+  <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity duration-300 opacity-0" onclick="toggleCart()"></div>
+
+  <!-- Interactive Checkout Modal Overlay -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCheckout()"></div>
+    
+    <!-- Form Card -->
+    <div class="relative bg-[#fffdf7] border border-yellow-100 max-w-lg w-full rounded-[32px] overflow-hidden shadow-2xl flex flex-col max-h-[90vh] z-10 transform scale-95 opacity-0 transition-all duration-300">
+      <!-- Header -->
+      <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+        <h2 class="font-extrabold text-2xl">Confirm Order</h2>
+        <button onclick="closeCheckout()" class="p-1 hover:bg-gray-100 rounded-full text-gray-500">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Scrollable Form -->
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Your Name *</label>
+          <input required type="text" id="checkout-name" placeholder="e.g. Kwame Mensah" class="w-full bg-white border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-yellow-400 text-sm" />
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number *</label>
+          <input required type="tel" id="checkout-phone" placeholder="e.g. +233 24 XXX XXXX" class="w-full bg-white border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-yellow-400 text-sm" />
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Delivery Area *</label>
+          <select required id="checkout-area" onchange="updateCheckoutDelivery()" class="w-full bg-white border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-yellow-400 text-sm font-medium">
+            <option value="haatso">Haatso (GH₵10 - 15 mins)</option>
+            <option value="atomic">Atomic (GH₵10 - 15 mins)</option>
+            <option value="madina">Madina (GH₵15 - 25 mins)</option>
+            <option value="legon">Legon Campus (GH₵18 - 30 mins)</option>
+            <option value="east-legon">East Legon (GH₵25 - 40 mins)</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Delivery Address *</label>
+          <textarea required id="checkout-address" placeholder="e.g. House No. 12, Atomic Road, next to ECG office" rows="2" class="w-full bg-white border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-yellow-400 text-sm"></textarea>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Payment Method *</label>
+          <div class="grid grid-cols-2 gap-3 mt-1">
+            <label class="border-2 border-yellow-400 bg-yellow-50/20 rounded-2xl p-4 flex items-center gap-3 cursor-pointer select-none" id="pay-cod-label">
+              <input type="radio" name="payment" value="cod" checked onchange="togglePaymentMethod('cod')" class="accent-yellow-500" />
+              <div>
+                <p class="font-bold text-sm">Cash on Delivery</p>
+                <p class="text-xs text-gray-500">Pay at door</p>
+              </div>
+            </label>
+            <label class="border-2 border-gray-200 rounded-2xl p-4 flex items-center gap-3 cursor-pointer select-none" id="pay-momo-label">
+              <input type="radio" name="payment" value="momo" onchange="togglePaymentMethod('momo')" class="accent-yellow-500" />
+              <div>
+                <p class="font-bold text-sm">Mobile Money</p>
+                <p class="text-xs text-gray-500">MTN / Telecel / AT</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Momo Phone Input (Conditional) -->
+        <div id="momo-number-container" class="hidden animate-fadeIn">
+          <label class="block text-sm font-semibold text-gray-700 mb-1">Momo Wallet Number *</label>
+          <input type="tel" id="momo-phone" placeholder="e.g. 0244 123 456" class="w-full bg-white border border-gray-200 rounded-2xl px-4 py-3 focus:outline-none focus:border-yellow-400 text-sm" />
+        </div>
+        
+        <!-- Summary calculation blocks -->
+        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-5 space-y-2.5 text-sm">
+          <div class="flex justify-between text-gray-600">
+            <span>Items Subtotal</span>
+            <span id="checkout-subtotal">GH₵0.00</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Delivery Fee</span>
+            <span id="checkout-delivery-fee">GH₵0.00</span>
+          </div>
+          <div class="border-t border-gray-200 pt-2.5 flex justify-between font-extrabold text-base">
+            <span>Total to Pay</span>
+            <span id="checkout-total" class="text-yellow-600">GH₵0.00</span>
+          </div>
+        </div>
+        
+        <button type="submit" class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-bold py-4 rounded-2xl shadow-xl shadow-yellow-100 text-center">
+          Place Order (Simulate)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Confirmation Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
+    
+    <!-- success message card -->
+    <div class="relative bg-white max-w-md w-full rounded-[40px] p-8 text-center shadow-2xl z-10 transform scale-95 opacity-0 transition-all duration-300">
+      <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 animate-bounce">
+        🎉
+      </div>
+      
+      <h2 class="font-extrabold text-3xl text-gray-900">Order Placed!</h2>
+      <p class="mt-3 text-gray-500 leading-relaxed">
+        We've received your order, <span id="success-client-name" class="font-semibold text-black">Kwame</span>! Our kitchen is cooking it up fresh.
+      </p>
+      
+      <!-- Order details -->
+      <div class="mt-6 bg-[#fffdf7] border border-yellow-100 rounded-3xl p-5 text-left text-sm space-y-2">
+        <div class="flex justify-between">
+          <span class="text-gray-500">Order ID:</span>
+          <span class="font-bold text-black" id="success-order-id">#FD-8942</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Est. Time:</span>
+          <span class="font-bold text-yellow-600" id="success-delivery-time">25 mins</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Delivery Address:</span>
+          <span class="font-bold text-black truncate max-w-[200px]" id="success-delivery-address">Atomic Road, Accra</span>
+        </div>
+        <div class="flex justify-between border-t border-gray-100 pt-2 font-bold text-base mt-2">
+          <span>Amount Paid:</span>
+          <span class="text-black" id="success-total">GH₵80</span>
+        </div>
+      </div>
+      
+      <button onclick="closeSuccessModal()" class="mt-8 w-full bg-black hover:bg-gray-800 transition text-white font-bold py-4 rounded-2xl">
+        Done & Browse Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 bg-[#111111] text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 max-w-sm pointer-events-none">
+    <span class="text-xl">✅</span>
+    <div>
+      <p class="font-bold text-sm" id="toast-title">Added to Cart</p>
+      <p class="text-xs text-gray-400" id="toast-message">Assorted Jollof Rice has been added.</p>
+    </div>
+  </div>
+
+  <!-- client side application script -->
+  <script>
+    // State management
+    let cart = [];
+    const menuData = {
+      'assorted-fried-rice': { name: 'Assorted Fried Rice', price: 65, image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=1200&auto=format&fit=crop' },
+      'assorted-jollof-rice': { name: 'Assorted Jollof Rice', price: 70, image: 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?q=80&w=1200&auto=format&fit=crop' },
+      'spicy-wings-rice': { name: 'Spicy Wings & Rice', price: 60, image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?q=80&w=1200&auto=format&fit=crop' },
+      'crispy-yam-fries': { name: 'Crispy Yam Fries', price: 55, image: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?q=80&w=1200&auto=format&fit=crop' },
+      'peppered-gizzard': { name: 'Peppered Gizzard', price: 55, image: 'https://images.unsplash.com/photo-1512152272829-e3139592d56f?q=80&w=1200&auto=format&fit=crop' },
+      'loaded-yam-fries': { name: 'Loaded Yam Fries', price: 70, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=1200&auto=format&fit=crop' }
+    };
+
+    const deliveryFees = {
+      'haatso': { fee: 10, time: '15 - 20 mins' },
+      'atomic': { fee: 10, time: '15 - 20 mins' },
+      'madina': { fee: 15, time: '20 - 30 mins' },
+      'legon': { fee: 18, time: '25 - 35 mins' },
+      'east-legon': { fee: 25, time: '30 - 45 mins' }
+    };
+
+    // Scroll Helper
+    function scrollToMenu() {
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Toggle Cart Drawer
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      } else {
+        overlay.classList.remove('hidden');
+        overlay.offsetHeight; // trigger reflow
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }
+    }
+
+    // Toggle Mobile Navigation Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const overlay = document.getElementById('mobile-menu-overlay');
+      const isOpen = !menu.classList.contains('-translate-x-full');
+      
+      if (isOpen) {
+        menu.classList.add('-translate-x-full');
+        overlay.classList.add('opacity-0');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      } else {
+        overlay.classList.remove('hidden');
+        overlay.offsetHeight;
+        overlay.classList.remove('opacity-0');
+        menu.classList.remove('-translate-x-full');
+      }
+    }
+
+    // Add Item to cart state
+    function addItemToCart(itemId) {
+      const existing = cart.find(item => item.id === itemId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ id: itemId, quantity: 1 });
+      }
+      
+      updateCartUI();
+      showToast(menuData[itemId].name);
+    }
+
+    // Adjust quantities
+    function updateQuantity(itemId, change) {
+      const item = cart.find(item => item.id === itemId);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          cart = cart.filter(i => i.id !== itemId);
+        }
+      }
+      updateCartUI();
+    }
+
+    // Update UI elements dynamically
+    function updateCartUI() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartEmpty = document.getElementById('cart-empty');
+      const cartFooter = document.getElementById('cart-footer');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+      const badge = document.getElementById('cart-badge');
+      const floatingBadge = document.getElementById('floating-cart-badge');
+      
+      let count = 0;
+      let total = 0;
+      
+      // Clear previous list
+      const prevItems = cartItemsContainer.querySelectorAll('.cart-item-row');
+      prevItems.forEach(el => el.remove());
+      
+      if (cart.length === 0) {
+        cartEmpty.classList.remove('hidden');
+        cartFooter.classList.add('hidden');
+        badge.classList.add('scale-0');
+        badge.classList.remove('scale-100');
+        floatingBadge.classList.add('scale-0');
+        floatingBadge.classList.remove('scale-100');
+        return;
+      }
+      
+      cartEmpty.classList.add('hidden');
+      cartFooter.classList.remove('hidden');
+      
+      cart.forEach(item => {
+        const data = menuData[item.id];
+        count += item.quantity;
+        total += data.price * item.quantity;
+        
+        const div = document.createElement('div');
+        div.className = 'cart-item-row flex items-center gap-4 bg-gray-50 p-4 rounded-2xl border border-gray-100';
+        div.innerHTML = `
+          <img src="${data.image}" alt="${data.name}" class="w-16 h-16 object-cover rounded-xl" />
+          <div class="flex-1">
+            <h4 class="font-bold text-sm text-gray-900">${data.name}</h4>
+            <p class="text-xs text-yellow-600 font-bold mt-1">GH₵${data.price}</p>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white border border-gray-200 rounded-lg p-1.5 shadow-sm">
+            <button onclick="updateQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded font-bold">-</button>
+            <span class="text-sm font-bold w-4 text-center">${item.quantity}</span>
+            <button onclick="updateQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded font-bold">+</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+      
+      // Update badges
+      badge.textContent = count;
+      badge.classList.remove('scale-0');
+      badge.classList.add('scale-100');
+      
+      floatingBadge.textContent = count;
+      floatingBadge.classList.remove('scale-0');
+      floatingBadge.classList.add('scale-100');
+      
+      cartSubtotal.textContent = `GH₵${total}`;
+    }
+
+    // Show visual popup notification toast
+    function showToast(name) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      
+      toastMsg.textContent = `${name} has been added.`;
+      
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+
+
+    // Checkout modal control
+    function openCheckout() {
+      toggleCart();
+      
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        const card = modal.querySelector('.relative');
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      }, 50);
+      
+      updateCheckoutDelivery();
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      const card = modal.querySelector('.relative');
+      card.classList.add('scale-95', 'opacity-0');
+      card.classList.remove('scale-100', 'opacity-100');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+
+    function updateCheckoutDelivery() {
+      const area = document.getElementById('checkout-area').value;
+      const fee = deliveryFees[area].fee;
+      
+      let subtotal = 0;
+      cart.forEach(item => {
+        subtotal += menuData[item.id].price * item.quantity;
+      });
+      
+      document.getElementById('checkout-subtotal').textContent = `GH₵${subtotal}`;
+      document.getElementById('checkout-delivery-fee').textContent = `GH₵${fee}`;
+      document.getElementById('checkout-total').textContent = `GH₵${subtotal + fee}`;
+    }
+
+    function togglePaymentMethod(method) {
+      const codLabel = document.getElementById('pay-cod-label');
+      const momoLabel = document.getElementById('pay-momo-label');
+      const momoContainer = document.getElementById('momo-number-container');
+      const momoInput = document.getElementById('momo-phone');
+      
+      if (method === 'cod') {
+        codLabel.classList.add('border-yellow-400', 'bg-yellow-50/20');
+        codLabel.classList.remove('border-gray-200');
+        momoLabel.classList.add('border-gray-200');
+        momoLabel.classList.remove('border-yellow-400', 'bg-yellow-50/20');
+        momoContainer.classList.add('hidden');
+        momoInput.removeAttribute('required');
+      } else {
+        momoLabel.classList.add('border-yellow-400', 'bg-yellow-50/20');
+        momoLabel.classList.remove('border-gray-200');
+        codLabel.classList.add('border-gray-200');
+        codLabel.classList.remove('border-yellow-400', 'bg-yellow-50/20');
+        momoContainer.classList.remove('hidden');
+        momoInput.setAttribute('required', 'true');
+      }
+    }
+
+    // Submit Order Details
+    function submitOrder(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('checkout-name').value;
+      const area = document.getElementById('checkout-area').value;
+      const address = document.getElementById('checkout-address').value;
+      
+      const info = deliveryFees[area];
+      let subtotal = 0;
+      cart.forEach(item => {
+        subtotal += menuData[item.id].price * item.quantity;
+      });
+      const total = subtotal + info.fee;
+      
+      // Populating success receipt modal
+      document.getElementById('success-client-name').textContent = name.split(' ')[0];
+      document.getElementById('success-order-id').textContent = `#FD-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('success-delivery-time').textContent = info.time;
+      document.getElementById('success-delivery-address').textContent = address;
+      document.getElementById('success-total').textContent = `GH₵${total}`;
+      
+      closeCheckout();
+      
+      // Clear Cart state
+      cart = [];
+      updateCartUI();
+      
+      // show final success splash
+      const successModal = document.getElementById('success-modal');
+      successModal.classList.remove('hidden');
+      setTimeout(() => {
+        const card = successModal.querySelector('.relative');
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      }, 50);
+      
+      document.getElementById('checkout-form').reset();
+      togglePaymentMethod('cod');
+    }
+
+    function closeSuccessModal() {
+      const successModal = document.getElementById('success-modal');
+      const card = successModal.querySelector('.relative');
+      card.classList.add('scale-95', 'opacity-0');
+      card.classList.remove('scale-100', 'opacity-100');
+      setTimeout(() => {
+        successModal.classList.add('hidden');
+      }, 300);
+    }
+
+    // Filter menu grid items
+    function filterMenu(category) {
+      // Toggle tab button visual styles
+      const tabs = document.querySelectorAll('.menu-tab');
+      tabs.forEach(tab => {
+        if (tab.id === `tab-${category}`) {
+          tab.className = 'menu-tab px-3.5 py-1.5 md:px-5 md:py-2 rounded-full font-semibold text-[11px] md:text-xs bg-yellow-400 text-black border-2 border-yellow-400 transition-all shadow-md';
+        } else {
+          tab.className = 'menu-tab px-3.5 py-1.5 md:px-5 md:py-2 rounded-full font-semibold text-[11px] md:text-xs bg-white text-gray-700 border-2 border-gray-200 hover:border-yellow-400 hover:text-black transition-all';
+        }
+      });
+      
+      // Hide/Show items based on category
+      const cards = document.querySelectorAll('.menu-card');
+      cards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        if (category === 'all' || cardCat === category) {
+          card.classList.remove('hidden');
+          // brief visual scale adjustment
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        } else {
+          card.classList.add('hidden');
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.95)';
+        }
+      });
+    }
+
+    // Hero image carousel slide & title cycle logic
+    (function() {
+      let currentSlide = 0;
+      const totalSlides = 3;
+      const track = document.getElementById('hero-carousel-track');
+      const titleEl = document.getElementById('hero-carousel-title');
+      
+      const slideTitles = [
+        "Crispy Yam Fries",
+        "Assorted Fried Rice",
+        "Assorted Jollof Rice"
+      ];
+      
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        
+        // Horizontal slide transition
+        if (track) {
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        // Smoothly fade text out, swap contents, and fade back in
+        if (titleEl) {
+          titleEl.style.opacity = '0';
+          setTimeout(() => {
+            titleEl.textContent = slideTitles[currentSlide];
+            titleEl.style.opacity = '1';
+          }, 150);
+        }
+      }
+      
+      // Auto-advance every 3000ms (3 seconds)
+      setInterval(nextSlide, 3000);
+    })();
+  </script>
+</body>
+</html>
