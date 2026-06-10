@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HP Cuisine KDS | Kitchen Display System</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .font-bebas {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* Subtle pulsing glowing effect for new orders */
+    @keyframes pulse-gold {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(234, 179, 8, 0.15);
+        border-color: rgba(234, 179, 8, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+        border-color: rgba(234, 179, 8, 0.8);
+      }
+    }
+    .pulse-new-order {
+      animation: pulse-gold 2s infinite ease-in-out;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(24, 24, 27, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(63, 63, 70, 0.8);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(82, 82, 91, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 flex flex-col h-full overflow-hidden select-none">
+
+  <!-- HEADER -->
+  <header class="bg-zinc-900 border-b border-zinc-800 px-6 py-4 flex items-center justify-between flex-shrink-0">
+    <div class="flex items-center gap-4">
+      <div class="bg-yellow-500 text-black w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xl shadow-lg shadow-yellow-500/10">
+        HP
+      </div>
+      <div>
+        <h1 class="font-bebas text-2xl tracking-wider text-yellow-500 flex items-center gap-2">
+          HP CUISINE <span class="text-xs font-sans font-semibold bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded-full uppercase">Kitchen Monitor</span>
+        </h1>
+        <p class="text-xs text-zinc-500">Live Kitchen Display System (KDS)</p>
+      </div>
+    </div>
+
+    <!-- Live Stats -->
+    <div class="hidden lg:flex items-center gap-8 text-sm">
+      <div class="bg-zinc-950/50 border border-zinc-800 px-4 py-2 rounded-2xl flex flex-col items-center min-w-[100px]">
+        <span class="text-xs text-zinc-500 uppercase tracking-wider">Queue</span>
+        <span id="stat-queue" class="text-lg font-bold text-yellow-500">0</span>
+      </div>
+      <div class="bg-zinc-950/50 border border-zinc-800 px-4 py-2 rounded-2xl flex flex-col items-center min-w-[100px]">
+        <span class="text-xs text-zinc-500 uppercase tracking-wider">Completed</span>
+        <span id="stat-completed" class="text-lg font-bold text-emerald-500">0</span>
+      </div>
+      <div class="bg-zinc-950/50 border border-zinc-800 px-4 py-2 rounded-2xl flex flex-col items-center min-w-[110px]">
+        <span class="text-xs text-zinc-500 uppercase tracking-wider">Today's Sales</span>
+        <span id="stat-revenue" class="text-lg font-bold text-zinc-200">GH₵0</span>
+      </div>
+      <div class="bg-zinc-950/50 border border-zinc-800 px-4 py-2 rounded-2xl flex flex-col items-center min-w-[100px]">
+        <span class="text-xs text-zinc-500 uppercase tracking-wider">Avg. Prep</span>
+        <span class="text-lg font-bold text-blue-400">11.5m</span>
+      </div>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Sound toggle -->
+      <button id="sound-btn" onclick="toggleSound()" class="p-2.5 bg-zinc-800 hover:bg-zinc-700 transition rounded-xl text-zinc-300 border border-zinc-700 flex items-center gap-2 text-xs font-semibold">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Chime Enabled</span>
+      </button>
+
+      <!-- Manual sound test -->
+      <button onclick="playBellChime()" class="p-2.5 bg-zinc-800 hover:bg-zinc-700 transition rounded-xl text-zinc-300 border border-zinc-700 text-xs font-semibold" title="Test Chime">
+        🔔 Test
+      </button>
+
+      <!-- Clock -->
+      <div class="bg-zinc-950 text-yellow-500/80 px-4 py-2 rounded-xl font-mono text-sm border border-zinc-800/80 hidden sm:block" id="kds-clock">
+        00:00:00 AM
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN KDS GRID -->
+  <main class="flex-1 overflow-hidden flex flex-col lg:flex-row p-6 gap-6">
+
+    <!-- SIMULATOR SIDEBAR -->
+    <section class="lg:w-80 flex-shrink-0 flex flex-col bg-zinc-900 border border-zinc-800 rounded-3xl p-5 gap-5">
+      <div>
+        <h2 class="font-bold text-lg text-zinc-200">KDS Controller</h2>
+        <p class="text-xs text-zinc-500">Simulate checkout orders and manage workspace data.</p>
+      </div>
+
+      <!-- Quick Simulator Buttons -->
+      <div class="space-y-3 flex-1">
+        <div class="bg-zinc-950/40 p-4 border border-zinc-800/60 rounded-2xl space-y-3">
+          <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Simulator</p>
+          <button onclick="simulateOrder()" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-bold py-3.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-yellow-500/5 active:scale-[0.98] transition">
+            <span>⚡ Simulate Customer Order</span>
+          </button>
+          <p class="text-[10px] text-zinc-500 leading-relaxed">Creates a random customer order with Ghanaian names, random menu items, and triggers a real-time chime notification.</p>
+        </div>
+
+        <div class="bg-zinc-950/40 p-4 border border-zinc-800/60 rounded-2xl space-y-3">
+          <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Database Settings</p>
+          <button onclick="clearDatabase()" class="w-full bg-zinc-800 hover:bg-red-950 hover:text-red-400 text-zinc-300 font-semibold py-2.5 px-4 rounded-xl text-xs border border-zinc-700 hover:border-red-900/50 active:scale-[0.98] transition">
+            🗑️ Reset Order Database
+          </button>
+          <p class="text-[10px] text-zinc-500">Clears order records in browser memory (`localStorage`) to start a clean simulation.</p>
+        </div>
+      </div>
+
+      <!-- Quick Menu reference for demo context -->
+      <div class="border-t border-zinc-800/60 pt-4 mt-auto">
+        <div class="flex items-center justify-between text-xs text-zinc-400 font-bold mb-2">
+          <span>HP Cuisine Menu</span>
+          <span class="text-[10px] text-yellow-500 bg-yellow-500/10 px-1.5 py-0.5 rounded">6 Items</span>
+        </div>
+        <div class="space-y-1.5 max-h-[140px] overflow-y-auto pr-1 text-[11px]">
+          <div class="flex justify-between text-zinc-500"><span class="text-zinc-300">Assorted Jollof Rice</span><span>GH₵70</span></div>
+          <div class="flex justify-between text-zinc-500"><span class="text-zinc-300">Assorted Fried Rice</span><span>GH₵65</span></div>
+          <div class="flex justify-between text-zinc-500"><span class="text-zinc-300">Loaded Yam Fries</span><span>GH₵70</span></div>
+          <div class="flex justify-between text-zinc-500"><span class="text-zinc-300">Spicy Wings & Rice</span><span>GH₵60</span></div>
+          <div class="flex justify-between text-zinc-500"><span class="text-zinc-300">Crispy Yam Fries</span><span>GH₵55</span></div>
+          <div class="flex justify-between text-zinc-500"><span class="text-zinc-300">Peppered Gizzard</span><span>GH₵55</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANBAN BOARD -->
+    <section class="flex-1 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 h-full overflow-hidden">
+
+      <!-- COLUMN: PENDING -->
+      <div class="flex flex-col bg-zinc-900/40 border border-zinc-800/80 rounded-3xl h-full overflow-hidden">
+        <!-- Header -->
+        <div class="p-4 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between flex-shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 animate-ping"></span>
+            <h3 class="font-bold text-sm text-zinc-200">New Orders</h3>
+          </div>
+          <span id="count-pending" class="bg-yellow-500/10 text-yellow-500 font-bold text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <!-- Scrollable cards -->
+        <div id="col-pending" class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- COLUMN: PREPARING -->
+      <div class="flex flex-col bg-zinc-900/40 border border-zinc-800/80 rounded-3xl h-full overflow-hidden">
+        <!-- Header -->
+        <div class="p-4 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between flex-shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            <h3 class="font-bold text-sm text-zinc-200">Cooking (Prep)</h3>
+          </div>
+          <span id="count-preparing" class="bg-blue-500/10 text-blue-500 font-bold text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <!-- Scrollable cards -->
+        <div id="col-preparing" class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- COLUMN: READY -->
+      <div class="flex flex-col bg-zinc-900/40 border border-zinc-800/80 rounded-3xl h-full overflow-hidden">
+        <!-- Header -->
+        <div class="p-4 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between flex-shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h3 class="font-bold text-sm text-zinc-200">Ready for Dispatch</h3>
+          </div>
+          <span id="count-ready" class="bg-emerald-500/10 text-emerald-500 font-bold text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <!-- Scrollable cards -->
+        <div id="col-ready" class="flex-1 overflow-y-auto p-4 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- COLUMN: COMPLETED -->
+      <div class="flex flex-col bg-zinc-900/10 border border-zinc-800/40 rounded-3xl h-full overflow-hidden">
+        <!-- Header -->
+        <div class="p-4 bg-zinc-900/60 border-b border-zinc-800/60 flex items-center justify-between flex-shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+            <h3 class="font-bold text-sm text-zinc-400">Completed</h3>
+          </div>
+          <span id="count-completed" class="bg-zinc-800 text-zinc-400 font-bold text-xs px-2.5 py-0.5 rounded-full">0</span>
+        </div>
+        <!-- Scrollable cards -->
+        <div id="col-completed" class="flex-1 overflow-y-auto p-4 space-y-4 opacity-70">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // State management
+    let orders = [];
+    let soundEnabled = true;
+
+    // Listen to BroadcastChannel for customer orders
+    const orderChannel = new BroadcastChannel('hp_cuisine_orders');
+
+    orderChannel.onmessage = function(event) {
+      const data = event.data;
+      if (data.type === 'new_order') {
+        // Play notification bell
+        if (soundEnabled) {
+          playBellChime();
+        }
+        
+        // Reload order state
+        loadOrders();
+      }
+    };
+
+    // Load orders from localStorage
+    function loadOrders() {
+      orders = JSON.parse(localStorage.getItem('hp_cuisine_orders') || '[]');
+      renderBoard();
+      updateStats();
+    }
+
+    // Save orders and broadcast status change
+    function updateOrderStatus(orderId, newStatus) {
+      orders = orders.map(order => {
+        if (order.id === orderId) {
+          return { ...order, status: newStatus };
+        }
+        return order;
+      });
+      localStorage.setItem('hp_cuisine_orders', JSON.stringify(orders));
+      
+      // Broadcast update to customer page
+      orderChannel.postMessage({
+        type: 'status_update',
+        orderId: orderId,
+        status: newStatus
+      });
+
+      loadOrders();
+    }
+
+    // Delete completed order from KDS view
+    function dismissOrder(orderId) {
+      orders = orders.filter(order => order.id !== orderId);
+      localStorage.setItem('hp_cuisine_orders', JSON.stringify(orders));
+      loadOrders();
+    }
+
+    // Synth Dinner Bell sound using Web Audio API (cross-browser offline sound)
+    function playBellChime() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Note 1: High crisp strike
+        let osc1 = audioCtx.createOscillator();
+        let gain1 = audioCtx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        gain1.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain1.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.8);
+        osc1.connect(gain1);
+        gain1.connect(audioCtx.destination);
+        osc1.start();
+        osc1.stop(audioCtx.currentTime + 0.8);
+        
+        // Note 2: E5 chime slightly delayed
+        setTimeout(() => {
+          let osc2 = audioCtx.createOscillator();
+          let gain2 = audioCtx.createGain();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+          gain2.gain.setValueAtTime(0.25, audioCtx.currentTime);
+          gain2.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 1.0);
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.start();
+          osc2.stop(audioCtx.currentTime + 1.0);
+        }, 180);
+
+        // Note 3: G5 chime delayed further
+        setTimeout(() => {
+          let osc3 = audioCtx.createOscillator();
+          let gain3 = audioCtx.createGain();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(783.99, audioCtx.currentTime); // G5
+          gain3.gain.setValueAtTime(0.35, audioCtx.currentTime);
+          gain3.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 1.3);
+          osc3.connect(gain3);
+          gain3.connect(audioCtx.destination);
+          osc3.start();
+          osc3.stop(audioCtx.currentTime + 1.3);
+        }, 360);
+
+      } catch (e) {
+        console.warn("Web Audio API not allowed/supported:", e);
+      }
+    }
+
+    // Toggle Notification Audio Sound
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-btn');
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+
+      if (soundEnabled) {
+        btn.className = "p-2.5 bg-zinc-800 hover:bg-zinc-700 transition rounded-xl text-zinc-300 border border-zinc-700 flex items-center gap-2 text-xs font-semibold";
+        icon.textContent = "🔊";
+        label.textContent = "Chime Enabled";
+      } else {
+        btn.className = "p-2.5 bg-red-950/40 hover:bg-red-900/40 transition rounded-xl text-red-400 border border-red-900/30 flex items-center gap-2 text-xs font-semibold";
+        icon.textContent = "🔇";
+        label.textContent = "Chime Muted";
+      }
+    }
+
+    // Live Clock timer
+    function updateClock() {
+      const clock = document.getElementById('kds-clock');
+      if (clock) {
+        const now = new Date();
+        clock.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Render columns
+    function renderBoard() {
+      const colPending = document.getElementById('col-pending');
+      const colPreparing = document.getElementById('col-preparing');
+      const colReady = document.getElementById('col-ready');
+      const colCompleted = document.getElementById('col-completed');
+
+      // Clear columns
+      colPending.innerHTML = '';
+      colPreparing.innerHTML = '';
+      colReady.innerHTML = '';
+      colCompleted.innerHTML = '';
+
+      let countPending = 0;
+      let countPreparing = 0;
+      let countReady = 0;
+      let countCompleted = 0;
+
+      // Sort orders by timestamp descending so newer show on top, except completed which shows latest first
+      orders.forEach(order => {
+        const card = createOrderCard(order);
+
+        if (order.status === 'pending') {
+          colPending.appendChild(card);
+          countPending++;
+        } else if (order.status === 'preparing') {
+          colPreparing.appendChild(card);
+          countPreparing++;
+        } else if (order.status === 'ready') {
+          colReady.appendChild(card);
+          countReady++;
+        } else if (order.status === 'completed') {
+          colCompleted.appendChild(card);
+          countCompleted++;
+        }
+      });
+
+      // Update badges
+      document.getElementById('count-pending').textContent = countPending;
+      document.getElementById('count-preparing').textContent = countPreparing;
+      document.getElementById('count-ready').textContent = countReady;
+      document.getElementById('count-completed').textContent = countCompleted;
+    }
+
+    // Create single card node
+    function createOrderCard(order) {
+      const card = document.createElement('div');
+      
+      // Styled differently based on status
+      let statusClasses = "bg-zinc-900 border border-zinc-800 p-4 rounded-2xl flex flex-col justify-between transition duration-200 gap-4";
+      if (order.status === 'pending') {
+        statusClasses += " pulse-new-order border-yellow-500/20";
+      } else if (order.status === 'ready') {
+        statusClasses += " border-emerald-500/30 shadow-md shadow-emerald-950/10";
+      }
+
+      card.className = statusClasses;
+      card.id = `card-${order.id}`;
+
+      // Elapsed Time calculation
+      const elapsedMs = Date.now() - order.timestamp;
+      let initialTime = formatTime(elapsedMs);
+
+      // Construct item list HTML
+      let itemsHTML = '';
+      order.items.forEach(item => {
+        itemsHTML += `
+          <div class="flex items-start justify-between text-xs py-1 border-b border-zinc-800/40 last:border-0">
+            <span class="text-zinc-300 font-medium font-sans">
+              <span class="text-yellow-500 font-extrabold mr-1.5">${item.quantity}x</span>${item.name}
+            </span>
+            <span class="text-zinc-500 text-[10px]">GH₵${item.price * item.quantity}</span>
+          </div>
+        `;
+      });
+
+      // Area tag styling
+      let areaText = order.area.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      
+      // Momo indicator
+      let payIndicator = '';
+      if (order.paymentMethod === 'momo') {
+        payIndicator = `
+          <div class="mt-1 bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 rounded-lg p-2 text-[10px] space-y-0.5">
+            <p class="font-bold flex items-center gap-1">📱 Mobile Money Payment</p>
+            <p class="text-zinc-400">Wallet: <span class="font-mono text-zinc-200">${order.momoPhone || 'Unknown'}</span></p>
+          </div>
+        `;
+      } else {
+        payIndicator = `
+          <div class="mt-1 bg-zinc-950/60 border border-zinc-800/80 text-zinc-400 rounded-lg p-2 text-[10px]">
+            💵 Cash on Delivery
+          </div>
+        `;
+      }
+
+      // Action buttons based on status
+      let actionsHTML = '';
+      if (order.status === 'pending') {
+        actionsHTML = `
+          <button onclick="updateOrderStatus('${order.id}', 'preparing')" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-extrabold py-2.5 rounded-xl text-[11px] transition shadow-md shadow-yellow-500/5 active:scale-95 flex items-center justify-center gap-1.5">
+            🍳 Start Preparing
+          </button>
+        `;
+      } else if (order.status === 'preparing') {
+        actionsHTML = `
+          <button onclick="updateOrderStatus('${order.id}', 'ready')" class="w-full bg-blue-500 hover:bg-blue-400 text-black font-extrabold py-2.5 rounded-xl text-[11px] transition shadow-md shadow-blue-500/5 active:scale-95 flex items-center justify-center gap-1.5">
+            🏁 Mark as Ready
+          </button>
+        `;
+      } else if (order.status === 'ready') {
+        actionsHTML = `
+          <button onclick="updateOrderStatus('${order.id}', 'completed')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-2.5 rounded-xl text-[11px] transition shadow-md shadow-emerald-500/5 active:scale-95 flex items-center justify-center gap-1.5">
+            📦 Complete & Deliver
+          </button>
+        `;
+      } else if (order.status === 'completed') {
+        actionsHTML = `
+          <button onclick="dismissOrder('${order.id}')" class="w-full bg-zinc-800 hover:bg-red-950 hover:text-red-400 border border-zinc-700 hover:border-red-900/40 text-zinc-400 font-bold py-2 rounded-xl text-[10px] transition active:scale-95">
+            🗑️ Clear from Screen
+          </button>
+        `;
+      }
+
+      card.innerHTML = `
+        <!-- Card Top: Order Title & Timer -->
+        <div>
+          <div class="flex items-center justify-between border-b border-zinc-800/60 pb-2">
+            <div>
+              <span class="text-xs font-bold text-zinc-400 font-mono">${order.id}</span>
+              <p class="text-[10px] text-zinc-500 font-medium capitalize mt-0.5">${order.customerName.split(' ')[0]}</p>
+            </div>
+            <div class="text-right">
+              <span id="timer-${order.id}" class="text-xs font-mono font-bold py-0.5 px-2 rounded-md bg-zinc-950 text-yellow-500">${initialTime}</span>
+              <p class="text-[9px] text-zinc-500 uppercase tracking-widest mt-0.5">Elapsed</p>
+            </div>
+          </div>
+          
+          <!-- Card Middle: Item List -->
+          <div class="py-2.5 space-y-1">
+            ${itemsHTML}
+          </div>
+        </div>
+
+        <!-- Card Bottom: Delivery Details & Actions -->
+        <div class="space-y-3">
+          <div class="text-[10px] text-zinc-400 space-y-1 bg-zinc-950/40 p-2.5 rounded-xl border border-zinc-800/60">
+            <p class="truncate"><span class="text-zinc-500">📍 Location:</span> <span class="font-bold text-zinc-200">${areaText}</span></p>
+            <p class="truncate"><span class="text-zinc-500">🏠 Address:</span> <span class="text-zinc-300 font-medium">${order.address}</span></p>
+            <p class="truncate"><span class="text-zinc-500">📞 Phone:</span> <span class="font-mono text-zinc-300 font-medium">${order.phone}</span></p>
+          </div>
+          
+          ${payIndicator}
+          ${actionsHTML}
+        </div>
+      `;
+
+      // Tick timer dynamically every second
+      let timerInterval = setInterval(() => {
+        const timerNode = document.getElementById(`timer-${order.id}`);
+        // If card was re-rendered and the timer node is gone, kill interval
+        if (!timerNode) {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        // If completed, keep the static timestamp elapsed
+        if (order.status === 'completed') {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        const currentElapsedMs = Date.now() - order.timestamp;
+        timerNode.textContent = formatTime(currentElapsedMs);
+
+        // Turn red if longer than 10 mins (600000ms) to alert kitchen crew
+        if (currentElapsedMs > 600000) {
+          timerNode.className = "text-xs font-mono font-bold py-0.5 px-2 rounded-md bg-red-950 text-red-400 animate-pulse";
+        }
+      }, 1000);
+
+      return card;
+    }
+
+    // Format millisecond duration into MM:SS
+    function formatTime(ms) {
+      const totalSecs = Math.floor(ms / 1000);
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      
+      const padMins = String(mins).padStart(2, '0');
+      const padSecs = String(secs).padStart(2, '0');
+      
+      return `${padMins}:${padSecs}`;
+    }
+
+    // Update Live Stat Counters
+    function updateStats() {
+      const statQueue = document.getElementById('stat-queue');
+      const statCompleted = document.getElementById('stat-completed');
+      const statRevenue = document.getElementById('stat-revenue');
+
+      let queueCount = 0;
+      let completedCount = 0;
+      let revenue = 0;
+
+      orders.forEach(order => {
+        if (order.status !== 'completed') {
+          queueCount++;
+        } else {
+          completedCount++;
+          revenue += order.total;
+        }
+      });
+
+      if (statQueue) statQueue.textContent = queueCount;
+      if (statCompleted) statCompleted.textContent = completedCount;
+      if (statRevenue) statRevenue.textContent = `GH₵${revenue}`;
+    }
+
+    // Simulator: Create a mock client order
+    function simulateOrder() {
+      const names = [
+        "Kwame Osei", "Abena Mensah", "Kojo Addo", "Ama Serwaa", "Yaw Boateng", 
+        "Efua Bedu", "Kofi Antwi", "Esi Donkor", "Kweku Appiah", "Araba Baidoo"
+      ];
+
+      const areas = ["roman-junction", "galilea", "old-barrier", "opeikuma", "nyanyano"];
+      
+      const menuChoices = [
+        { id: 'assorted-jollof-rice', name: 'Assorted Jollof Rice', price: 70 },
+        { id: 'assorted-fried-rice', name: 'Assorted Fried Rice', price: 65 },
+        { id: 'loaded-yam-fries', name: 'Loaded Yam Fries', price: 70 },
+        { id: 'spicy-wings-rice', name: 'Spicy Wings & Rice', price: 60 },
+        { id: 'crispy-yam-fries', name: 'Crispy Yam Fries', price: 55 },
+        { id: 'peppered-gizzard', name: 'Peppered Gizzard', price: 55 }
+      ];
+
+      const deliveryFees = {
+        'roman-junction': 5,
+        'galilea': 10,
+        'old-barrier': 12,
+        'opeikuma': 12,
+        'nyanyano': 15
+      };
+
+      const paymentMethods = ["cod", "momo"];
+      const addresses = [
+        "Behind Roman Catholic Church",
+        "Next to Galilea School, Block C",
+        "Kasoa Road, opposite Shell Fuel Station",
+        "House No. A52, Opeikuma Heights",
+        "Near CP junction, Nyanyano Road"
+      ];
+
+      // Construct random order details
+      const name = names[Math.floor(Math.random() * names.length)];
+      const area = areas[Math.floor(Math.random() * areas.length)];
+      const address = addresses[Math.floor(Math.random() * addresses.length)];
+      const paymentMethod = paymentMethods[Math.floor(Math.random() * paymentMethods.length)];
+      const momoPhone = paymentMethod === 'momo' ? `0${Math.floor(20 + Math.random() * 9)} ${Math.floor(100 + Math.random() * 900)} ${Math.floor(1000 + Math.random() * 9000)}` : null;
+
+      // Select 1 to 3 random items
+      const itemsCount = Math.floor(Math.random() * 2) + 1;
+      const orderItems = [];
+      let subtotal = 0;
+
+      for (let i = 0; i < itemsCount; i++) {
+        const choice = menuChoices[Math.floor(Math.random() * menuChoices.length)];
+        // Check if item is already added to sum quantity
+        const existing = orderItems.find(item => item.id === choice.id);
+        const quantity = Math.floor(Math.random() * 2) + 1;
+
+        if (existing) {
+          existing.quantity += quantity;
+          subtotal += choice.price * quantity;
+        } else {
+          orderItems.push({
+            id: choice.id,
+            name: choice.name,
+            price: choice.price,
+            quantity: quantity
+          });
+          subtotal += choice.price * quantity;
+        }
+      }
+
+      const deliveryFee = deliveryFees[area];
+      const total = subtotal + deliveryFee;
+      const orderId = `#HP-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const newOrder = {
+        id: orderId,
+        customerName: name,
+        phone: `+233 ${Math.floor(20 + Math.random() * 9)} ${Math.floor(100 + Math.random() * 900)} ${Math.floor(1000 + Math.random() * 9000)}`,
+        area: area,
+        address: address,
+        paymentMethod: paymentMethod,
+        momoPhone: momoPhone,
+        items: orderItems,
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        total: total,
+        status: 'pending',
+        timestamp: Date.now()
+      };
+
+      // Save to localStorage
+      let currentOrders = JSON.parse(localStorage.getItem('hp_cuisine_orders') || '[]');
+      currentOrders.push(newOrder);
+      localStorage.setItem('hp_cuisine_orders', JSON.stringify(currentOrders));
+
+      // Play chime chime
+      if (soundEnabled) {
+        playBellChime();
+      }
+
+      // Reload
+      loadOrders();
+
+      // Broadcast to any open client tracking screen
+      orderChannel.postMessage({
+        type: 'new_order',
+        order: newOrder
+      });
+    }
+
+    // Reset database helper
+    function clearDatabase() {
+      if (confirm("Are you sure you want to clear all orders? This will empty the KDS display.")) {
+        localStorage.removeItem('hp_cuisine_orders');
+        loadOrders();
+        // Broadcast updates to close trackers
+        orderChannel.postMessage({
+          type: 'database_cleared'
+        });
+      }
+    }
+
+    // Initialize board
+    window.addEventListener('DOMContentLoaded', () => {
+      loadOrders();
+    });
+  </script>
+</body>
+</html>
